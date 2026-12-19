@@ -1,0 +1,132 @@
+{
+  "updated": "2026-12-19",
+  "period": "last 6 months",
+  "artists": [
+    {
+      "name": "Lil Peep",
+      "plays": 429,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/225f2b9f21e5d42a37c608e12e24a770.jpg"
+    },
+    {
+      "name": "Juice WRLD",
+      "plays": 163,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/d6e904e50bb79e7877711efe9463c675.jpg"
+    },
+    {
+      "name": "Gunna",
+      "plays": 122,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/fd2b9920ecc51ab004bdd5d719f570d8.jpg"
+    },
+    {
+      "name": "Linkin Park",
+      "plays": 96,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/62646e12035087ef1b66966269fd8ad8.jpg"
+    },
+    {
+      "name": "Don Toliver",
+      "plays": 82,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/8bc045a5118af881daa754842d6ec71c.jpg"
+    },
+    {
+      "name": "Future",
+      "plays": 77,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/de7010673ab1707d30d16b3917288da3.jpg"
+    },
+    {
+      "name": "Wane",
+      "plays": 75,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/6fe09ba9ed2de1a939c4fb5441cc8405.jpg"
+    },
+    {
+      "name": "Deftones",
+      "plays": 72,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/22dd83e86f577c779798af377f42f708.jpg"
+    },
+    {
+      "name": "Michael Jackson",
+      "plays": 65,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/c7f01cee6df911bbe85d5c0aa3778637.jpg"
+    },
+    {
+      "name": "Tory Lanez",
+      "plays": 63,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/e819a2cc0d974d8fc155b08f8029b62d.jpg"
+    },
+    {
+      "name": "The Weeknd",
+      "plays": 62,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/1670c685070c0b34e7c14135b4abf50e.jpg"
+    },
+    {
+      "name": "XXXTENTACION",
+      "plays": 56,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/685b8086eaa9075d163d61225cd572d3.jpg"
+    },
+    {
+      "name": "Mac Miller",
+      "plays": 52,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/661ba9117593212d4ccf974c6c75f968.jpg"
+    },
+    {
+      "name": "A$AP Rocky",
+      "plays": 44,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/aabdadb7a125a97cda58bdd558f877c9.jpg"
+    },
+    {
+      "name": "Monday Waxie",
+      "plays": 44,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/ec36df1272ff388824540a7ce3b4494c.jpg"
+    },
+    {
+      "name": "Metro Boomin",
+      "plays": 41,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/ef72b06078ff1dcf8169552483f4ef95.jpg"
+    },
+    {
+      "name": "The Neighbourhood",
+      "plays": 39,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/041259799e64468cc6299e7e719114fa.jpg"
+    },
+    {
+      "name": "Yeat",
+      "plays": 38,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/f42b572817522afaeeb8ba390d8eda29.jpg"
+    },
+    {
+      "name": "Alfred Heinrichs",
+      "plays": 36,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/838bc8e1c33d7e2b085101a77dce1140.jpg"
+    },
+    {
+      "name": "Travi$ Scott",
+      "plays": 34,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/1f9f012beb4643742622b72418f41aa2.jpg"
+    },
+    {
+      "name": "Nirvana",
+      "plays": 33,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/875f3d2be87ba3d4ea604813d941a9ef.jpg"
+    },
+    {
+      "name": "$uicideboy$",
+      "plays": 32,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/c6e5a96e2575921d6bf308c891cf8a17.jpg"
+    },
+    {
+      "name": "Drake",
+      "plays": 31,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/3c3aae85dcd78c7d1dec67025e8c923a.jpg"
+    },
+    {
+      "name": "Ken Carson",
+      "plays": 31,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/e7a4f7a536160f721c3dff92ec2a048b.jpg"
+    },
+    {
+      "name": "thekidszn",
+      "plays": 30,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/28531abdaad77e02b1f727ea39ff6f1b.jpg"
+    }
+  ],
+  "tracks": []
+}

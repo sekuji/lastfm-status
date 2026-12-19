@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{ width }}" height="{{ height }}" viewBox="0 0 {{ width }} {{ height }}">
+    <title>{% if playing %}Listening to music{% else %}Not listening right now{% endif %}</title>
+    <style>
+    .bar {
+        fill: url(#fade);
+        transform-box: fill-box;
+        transform-origin: center;
+        animation-name: pulse;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+        animation-timing-function: {% if playing %}ease-in-out{% else %}cubic-bezier(.45,0,.55,1){% endif %};
+    }
+
+    /* Bars grow up and down from the midline; --lo is each bar's smallest size */
+    @keyframes pulse {
+        from { transform: scaleY(var(--lo)); }
+        to   { transform: scaleY(1); }
+    }
+
+    .bars {
+        opacity: {% if playing %}1{% else %}0.55{% endif %};
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bar { animation: none; transform: scaleY(0.6); }
+    }
+    </style>
+
+    <defs>
+        <!-- Bright in the middle, fading out toward both edges -->
+        <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{{ width }}" y2="0">
+            <stop offset="0%"   stop-color="{{ accent }}" stop-opacity="0.15" />
+            <stop offset="30%"  stop-color="{{ accent }}" stop-opacity="0.85" />
+            <stop offset="50%"  stop-color="{{ light }}"  stop-opacity="1" />
+            <stop offset="70%"  stop-color="{{ accent }}" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="{{ accent }}" stop-opacity="0.15" />
+        </linearGradient>
+        <filter id="soft" x="-10%" y="-50%" width="120%" height="200%">
+            <feGaussianBlur stdDeviation="6" />
+        </filter>
+    </defs>
+
+    {% if background %}
+    <rect width="{{ width }}" height="{{ height }}" rx="6" ry="6" fill="#151f2e" />
+    {% endif %}
+
+    <!-- Static glow behind the bars (not animated, so it stays cheap to draw) -->
+    <ellipse cx="{{ width / 2 }}" cy="{{ height / 2 }}" rx="{{ width * 0.32 }}" ry="{{ height * 0.22 }}"
+             fill="{{ accent }}" opacity="{% if playing %}0.22{% else %}0.1{% endif %}" filter="url(#soft)" />
+
+    <g class="bars">
+        {% for b in bars %}
+        <rect class="bar" x="{{ b.x }}" y="{{ b.y }}" width="{{ barWidth }}" height="{{ b.h }}" rx="{{ barWidth / 2 }}"
+              style="--lo: {{ b.lo }}; animation-duration: {{ b.duration }}ms; animation-delay: {{ b.delay }}ms;" />
+        {% endfor %}
+    </g>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="84" style="background: transparent;">
+    <title>Sekuji's most played</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&amp;1,14..32,100..900&amp;display=swap');
+
+    text { font-family: "Inter", sans-serif; }
+    .label { fill: rgb(170,186,200); font-size: 11px; letter-spacing: 0.02em; }
+    .name  { fill: rgb(235,235,242); font-weight: 600; font-size: 14px; }
+    .sub   { fill: rgb(170,186,200); font-size: 11px; }
+    .rank  { fill: rgb(170,186,200); font-size: 10px; font-weight: 600; }
+    .pname { fill: rgb(235,235,242); font-weight: 600; font-size: 10px; }
+
+    {% if not single %}
+    .item {
+        opacity: 0;
+        animation: cycle {{ cycle }}s linear infinite backwards;
+    }
+
+    /* Each card is visible for one slot of the cycle, with a short crossfade */
+    @keyframes cycle {
+        0%                  { opacity: 0; }
+        {{ k.inEnd }}%      { opacity: 1; }
+        {{ k.outStart }}%   { opacity: 1; }
+        {{ k.outEnd }}%     { opacity: 0; }
+        100%                { opacity: 0; }
+    }
+
+    .content {
+        animation: rise {{ cycle }}s ease-out infinite backwards;
+        animation-delay: inherit;
+    }
+    @keyframes rise {
+        0%                  { transform: translateY(5px); }
+        {{ k.inEnd }}%      { transform: translateY(0); }
+        100%                { transform: translateY(0); }
+    }
+    {% endif %}
+
+    /* Ambient glow: the card's own cover, blurred, slowly drifting */
+    .glow {
+        animation: drift 14s ease-in-out infinite alternate;
+        transform-origin: 160px 42px;
+    }
+    @keyframes drift {
+        0%   { transform: scale(1.15) translateX(-12px); }
+        100% { transform: scale(1.35) translateX(12px); }
+    }
+
+    /* Bars: lit ones = plays relative to #1, pulsing; the rest stay dim */
+    .bar { fill: {{ bar_color }}; }
+    .bar.off { opacity: 0.15; }
+    .bar.on  { animation: sound ease-in-out infinite alternate; }
+    .bars { transform: translate(85px, 76px) rotate(180deg) rotateY(-180deg); }
+    @keyframes sound {
+        0%   { opacity: 0.5; height: {{ bar_length * 0.3 }}px; }
+        100% { opacity: 0.95; height: {{ bar_length * 0.7 }}px; }
+    }
+    </style>
+
+    <defs>
+        <clipPath id="card"><rect x="0" y="0" width="320" height="84" rx="12" ry="12" /></clipPath>
+        <clipPath id="coverClip"><rect x="10" y="10" width="64" height="64" rx="10" ry="10" /></clipPath>
+        {% for p in [12, 114, 216] %}
+        <clipPath id="podClip{{ loop.index0 }}"><rect x="{{ p }}" y="28" width="36" height="36" rx="8" ry="8" /></clipPath>
+        {% endfor %}
+        <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="16" />
+        </filter>
+    </defs>
+
+    <g clip-path="url(#card)">
+        <rect width="320" height="84" fill="rgb(16,20,27)" />
+    {% for item in items %}
+        <g class="item" style="animation-delay: {{ loop.index0 * slot_seconds }}s;">
+            <image class="glow" x="-20" y="-60" width="360" height="200" href="{{ item.cover }}"
+                   preserveAspectRatio="xMidYMid slice" filter="url(#blur)" opacity="0.55" />
+            <rect width="320" height="84" fill="rgb(13,17,23)" opacity="0.45" />
+
+            <g class="content" style="animation-delay: {{ loop.index0 * slot_seconds }}s;">
+            {% if item.kind == 'podium' %}
+                <text x="12" y="18" class="label">{{ item.line1 }}</text>
+                {% for p in item.podium %}
+                <image x="{{ p.x }}" y="28" width="36" height="36" href="{{ p.cover }}"
+                       preserveAspectRatio="xMidYMid slice" clip-path="url(#podClip{{ loop.index0 }})" />
+                <text x="{{ p.x + 42 }}" y="38" class="rank">{{ p.rank }}{% if p.plays %} • {{ p.plays }}{% endif %}</text>
+                <text x="{{ p.x + 42 }}" y="54" class="pname">{{ p.name }}</text>
+                {% endfor %}
+            {% else %}
+                <image x="10" y="10" width="64" height="64" href="{{ item.cover }}"
+                       preserveAspectRatio="xMidYMid slice" clip-path="url(#coverClip)" />
+                <text x="85" y="22" class="label">{{ item.line1 }}</text>
+                <text x="85" y="40" class="name">{{ item.line2 }}</text>
+                <text x="85" y="56" class="sub">{{ item.line3 }}</text>
+                <g class="bars">
+                    {% for b in item.bars %}
+                    <rect x="{{ b.x }}" y="0" width="{{ bar_width }}"
+                          height="{% if b.lit %}{{ bar_length * 0.3 }}{% else %}2{% endif %}"
+                          class="bar {% if b.lit %}on{% else %}off{% endif %}" rx="2" ry="2"
+                          {% if b.lit %}style="animation-duration: {{ b.duration }}ms; animation-delay: {{ b.delay }}ms;"{% endif %} />
+                    {% endfor %}
+                </g>
+            {% endif %}
+            </g>
+        </g>
+    {% endfor %}
+    </g>
+</svg>

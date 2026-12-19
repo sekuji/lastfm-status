@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-19",
+  "period": "last 30 days",
+  "artists": [
+    { "name": "Radiohead", "plays": 412, "image": null },
+    { "name": "Daft Punk", "plays": 301, "image": null },
+    { "name": "Burial", "plays": 220, "image": null }
+  ],
+  "tracks": [
+    { "artist": "Radiohead", "title": "Weird Fishes/Arpeggi", "plays": 58, "image": null },
+    { "artist": "Daft Punk", "title": "Digital Love", "plays": 41, "image": null }
+  ]
+}
