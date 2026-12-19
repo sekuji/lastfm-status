@@ -572,10 +572,11 @@ const FAVOURITE_PHOTO = (() => {
 
 // /now-playing is the URL already used in profile CSS
 app.get(['/favourite', '/now-playing'], (req, res) => {
-    const width = 600, height = 100;
+    // Same size and layout as the original now-playing widget (320x84)
+    const width = 320, height = 84;
     // Bars fill the area right of the photo, always moving, shaped by the artist's name
-    const barsLeft = 112, barsWidth = width - barsLeft - 16;
-    const { bars, barWidth } = buildVisualizer({ playing: true, seed: FAVOURITE.name, width: barsWidth, height: 34 });
+    const barsLeft = 85, barsWidth = width - barsLeft - 10;
+    const { bars, barWidth } = buildVisualizer({ playing: true, seed: FAVOURITE.name, width: barsWidth, height: 20 });
 
     const n = FAVOURITE.songs.length;
     const slot = 100 / n, fade = Math.min(3, slot / 4);

@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="{{ width }}" height="{{ height }}" viewBox="0 0 {{ width }} {{ height }}">
     <title>{{ fav.label }}: {{ fav.name }}</title>
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap');
 
+    /* Same type and colours as the original now-playing widget */
     text { font-family: "Inter", sans-serif; }
-    .label { fill: {{ palette.muted }}; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
-    .name  { fill: {{ palette.name }}; font-size: 22px; font-weight: 700; }
-    .song  { fill: {{ palette.muted }}; font-size: 12px; }
+    .name  { fill: {{ palette.name }}; font-size: 14px; font-weight: 500; }
+    .label { fill: {{ palette.muted }}; font-size: 11px; font-weight: 400; }
+    .song  { fill: {{ palette.muted }}; font-size: 14px; }
 
     /* Song titles take turns, one every {{ slot_seconds }}s */
     .song {
@@ -14,10 +15,10 @@
         animation: cycle {{ cycle }}s linear infinite backwards;
     }
     @keyframes cycle {
-        0%                { opacity: 0; transform: translateY(4px); }
+        0%                { opacity: 0; transform: translateY(3px); }
         {{ k.inEnd }}%    { opacity: 1; transform: translateY(0); }
         {{ k.outStart }}% { opacity: 1; transform: translateY(0); }
-        {{ k.outEnd }}%   { opacity: 0; transform: translateY(-4px); }
+        {{ k.outEnd }}%   { opacity: 0; transform: translateY(-3px); }
         100%              { opacity: 0; }
     }
 
@@ -52,27 +53,26 @@
             <stop offset="55%"  stop-color="{{ palette.bar }}"   stop-opacity="0.75" />
             <stop offset="100%" stop-color="{{ palette.muted }}" stop-opacity="0.2" />
         </linearGradient>
-        <clipPath id="photoClip"><rect x="12" y="12" width="76" height="76" rx="12" ry="12" /></clipPath>
-        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" /></filter>
+        <clipPath id="photoClip"><rect x="10" y="10" width="64" height="64" rx="10" ry="10" /></clipPath>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
     </defs>
 
     {% if background %}
     <rect width="{{ width }}" height="{{ height }}" rx="8" ry="8" fill="#151f2e" />
     {% endif %}
 
-    <rect class="halo" x="14" y="14" width="72" height="72" rx="14" fill="{{ palette.bar }}" filter="url(#soft)" />
-    <image x="12" y="12" width="76" height="76" href="{{ photo }}"
+    <rect class="halo" x="12" y="12" width="60" height="60" rx="12" fill="{{ palette.bar }}" filter="url(#soft)" />
+    <image x="10" y="10" width="64" height="64" href="{{ photo }}"
            preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" />
 
-    <text x="{{ barsLeft }}" y="28" class="label">{{ fav.label }}</text>
-    <text x="{{ barsLeft }}" y="54" class="name">{{ fav.name }}</text>
+    <text x="{{ barsLeft }}" y="30"><tspan class="name">{{ fav.name }}</tspan><tspan class="label" dx="6">{{ fav.label }}</tspan></text>
 
     {% for song in fav.songs %}
-    <text x="{{ width - 16 }}" y="54" text-anchor="end" class="song{% if loop.first %} first{% endif %}"
+    <text x="{{ barsLeft }}" y="50" class="song{% if loop.first %} first{% endif %}"
           style="animation-delay: {{ loop.index0 * slot_seconds }}s;">♪ {{ song }}</text>
     {% endfor %}
 
-    <g transform="translate({{ barsLeft }}, 60)">
+    <g transform="translate({{ barsLeft }}, 56)">
         {% for b in bars %}
         <rect class="bar" x="{{ b.x }}" y="{{ b.y }}" width="{{ barWidth }}" height="{{ b.h }}" rx="{{ barWidth / 2 }}"
               style="--lo: {{ b.lo }}; animation-duration: {{ b.duration }}ms; animation-delay: {{ b.delay }}ms;" />
