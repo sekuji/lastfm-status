@@ -447,7 +447,8 @@ function sendSvg(res, template, data) {
     res.render(template, data);
 }
 
-app.get('/now-playing', async (req, res) => {
+// The live card (playing track, else top loop) is still available here
+app.get('/live', async (req, res) => {
     const live = await getWidgetData();
     if (live) return sendSvg(res, 'now-playing.html.j2', live);
     const top = await getTopView(req.query.type);
@@ -569,7 +570,8 @@ const FAVOURITE_PHOTO = (() => {
     }
 })();
 
-app.get('/favourite', (req, res) => {
+// /now-playing is the URL already used in profile CSS
+app.get(['/favourite', '/now-playing'], (req, res) => {
     const width = 600, height = 100;
     // Bars fill the area right of the photo, always moving, shaped by the artist's name
     const barsLeft = 112, barsWidth = width - barsLeft - 16;

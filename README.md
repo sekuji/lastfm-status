@@ -21,7 +21,7 @@ Env vars (set at least one source):
 ## Top artists / tracks loop (no live data)
 
 `/top` shows 5 random picks from your top artists and tracks, fading from one to the next.
-`/now-playing` shows the same loop when nothing has played for 30 minutes.
+`/live` shows the live track, or this loop when nothing has played for 30 minutes.
 Options: `/top?type=artists|tracks|mix&n=5`.
 
 The Last.fm API needs Pro for this, so the list comes from your browser instead:
@@ -44,7 +44,7 @@ AniList "About": `~~~img100%(https://<host>/visualizer?accent=blue)~~~`
 
 ## Favourite artist card (static)
 
-`/favourite` shows a fixed "favourite artist" card: photo (`assets/favourite.jpg`), name, rotating
+`/favourite` (and `/now-playing`, the URL used in profile CSS) shows a fixed "favourite artist" card: photo (`assets/favourite.jpg`), name, rotating
 song titles and animated visualizer bars, in the original widget palette. Edit `FAVOURITE` in
 `index.js` to change it. `?bg=1` adds a dark card background (default: transparent).
 
